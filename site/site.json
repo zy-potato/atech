@@ -1,0 +1,4 @@
+{
+  "_说明": "以下划线开头的键会被忽略。Logo 写 site/ 下的相对路径，推送时自动变成 https://atech.fit/brand/...?v=<文件哈希>；想改系统名称就加一行 \"SystemName\": \"...\"",
+  "Logo": "brand/logo-mark-256.png"
+}

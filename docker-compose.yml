@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   new-api:
     image: calciumion/new-api:latest
@@ -28,9 +26,11 @@ services:
       - "80:80"
       - "443:443"
     volumes:
+      # 挂目录而不是单个文件：git pull 会替换文件，单文件挂载会一直读到旧版本
+      - ./caddy:/etc/caddy:ro
+      - ./site/brand:/srv/brand:ro
       - ./caddy_data:/data
       - ./caddy_config:/config
-    # 这里的 https://atech.fit 必须与你解析的域名完全一致
-    command: caddy reverse-proxy --from https://atech.fit --to http://new-api:3000
+    # 配置见 caddy/Caddyfile（镜像默认命令就是读取 /etc/caddy/Caddyfile）
     depends_on:
       - new-api

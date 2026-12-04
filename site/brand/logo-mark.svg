@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>ATech</title>
+  <defs>
+    <linearGradient id="atf-g-stroke" gradientUnits="userSpaceOnUse" x1="32.5" y1="464.5" x2="315.5" y2="187.5">
+      <stop offset="0" stop-color="#0A6CFF"/>
+      <stop offset="1" stop-color="#2396FF"/>
+    </linearGradient>
+    <linearGradient id="atf-g-pill" gradientUnits="userSpaceOnUse" x1="136.5" y1="396" x2="160.8" y2="258.8">
+      <stop offset="0" stop-color="#0A6CFF"/>
+      <stop offset="1" stop-color="#2396FF"/>
+    </linearGradient>
+    <mask id="atf-m-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="#fff"/>
+      <rect x="112" y="268" width="400" height="152" rx="76" fill="#000"/>
+    </mask>
+  </defs>
+  <path d="M284 48H360L488 464H404Z" fill="#1FD1B5" mask="url(#atf-m-gap)"/>
+  <path d="M192 48H276L124 464H32Z" fill="url(#atf-g-stroke)"/>
+  <path fill="url(#atf-g-pill)" fill-rule="evenodd" d="M188 292H436A52 52 0 0 1 436 396H188A52 52 0 0 1 188 292Z M194.5 344a21.5 21.5 0 1 0 43 0a21.5 21.5 0 1 0-43 0Z M266.5 344a21.5 21.5 0 1 0 43 0a21.5 21.5 0 1 0-43 0Z M338.5 344a21.5 21.5 0 1 0 43 0a21.5 21.5 0 1 0-43 0Z"/>
+  <circle cx="432" cy="344" r="21.5" fill="#1FD1B5"/>
+</svg>

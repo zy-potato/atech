@@ -1,0 +1,204 @@
+<style>
+.atf{--bg:#F6F8FB;--bg2:#FFFFFF;--sf:#FFFFFF;--bd:#E2E8F0;--tx:#0B1220;--mu:#4B5565;--fa:#6B7585;--bl:#0A6CFF;--te:#0FA88F;--tes:rgba(15,168,143,.1);--bls:rgba(10,108,255,.08);--sh:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.06);--glow:rgba(10,108,255,.10);--grid:rgba(11,18,32,.045)}
+body[theme-mode="dark"] .atf,html.dark .atf,.dark .atf{--bg:#0B0F17;--bg2:#0E131D;--sf:#121826;--bd:#222B3A;--tx:#EDF1F7;--mu:#A3AEC0;--fa:#7C879A;--bl:#3D95FF;--te:#2DD4B5;--tes:rgba(45,212,181,.1);--bls:rgba(61,149,255,.1);--sh:none;--glow:rgba(31,209,181,.10);--grid:rgba(255,255,255,.035)}
+.atf{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--tx);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;text-align:left;overflow:hidden}
+.atf *{box-sizing:border-box}
+.atf a{text-decoration:none}
+.atf h1,.atf h2,.atf h3,.atf p{margin:0}
+.atf code,.atf pre,.atf .mono{font-family:"SF Mono",ui-monospace,Menlo,Consolas,"Liberation Mono",monospace}
+.atf-wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.atf-hero{position:relative;padding:88px 0 72px;background-image:radial-gradient(ellipse 60% 55% at 78% 30%,var(--glow),transparent 70%),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:auto,44px 44px,44px 44px;border-bottom:1px solid var(--bd)}
+.atf-hero-in{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.atf-badge{display:inline-flex;align-items:center;gap:10px;padding:5px 12px 5px 6px;border:1px solid var(--bd);border-radius:999px;background:var(--sf);font-size:13px;color:var(--mu);margin-bottom:24px}
+.atf-badge svg{width:22px;height:22px;display:block}
+.atf-badge b{color:var(--tx);font-weight:600;letter-spacing:.02em}
+.atf-h1{font-size:50px;line-height:1.16;font-weight:800;letter-spacing:-.02em;margin-bottom:20px}
+.atf-grad{background:linear-gradient(92deg,var(--bl),var(--te));-webkit-background-clip:text;background-clip:text;color:transparent}
+.atf-lead{font-size:18px;color:var(--mu);max-width:520px;margin-bottom:32px}
+.atf-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.atf-btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border-radius:10px;font-size:15px;font-weight:600;transition:transform .15s ease,box-shadow .15s ease,background .15s ease,border-color .15s ease}
+.atf-btn-p{background:linear-gradient(135deg,#0A6CFF,#1A8BFF);color:#fff!important;box-shadow:0 6px 20px rgba(10,108,255,.28)}
+.atf-btn-p:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(10,108,255,.36)}
+.atf-btn-s{border:1px solid var(--bd);background:var(--sf);color:var(--tx)!important}
+.atf-btn-s:hover{border-color:var(--bl)}
+.atf-url{display:inline-flex;align-items:center;gap:12px;padding:8px 8px 8px 14px;border:1px dashed var(--bd);border-radius:10px;background:var(--bg2);font-size:13px;color:var(--fa)}
+.atf-url code{user-select:all;-webkit-user-select:all;cursor:text;color:var(--tx);font-size:14px;padding:4px 10px;border-radius:6px;background:var(--bls)}
+.atf-term{background:#0D1320;border:1px solid #1E2738;border-radius:14px;box-shadow:0 24px 60px rgba(5,10,20,.35);overflow:hidden}
+.atf-term-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #1E2738;background:#0F1626}
+.atf-term-bar i{width:11px;height:11px;border-radius:50%;background:#2A3447;display:block}
+.atf-term-bar span{margin-left:8px;font-size:12px;color:#7C879A}
+.atf pre{margin:0;padding:20px 22px;font-size:13.5px;line-height:1.75;color:#D5DCE8;overflow-x:auto;white-space:pre;background:transparent;border:0}
+.atf .c{color:#5E6B80}.atf .k{color:#5CB0FF}.atf .s{color:#3DDBBE}.atf .v{color:#F5C76B}.atf .p{color:#7C879A;user-select:none;-webkit-user-select:none}.atf .o{color:#8FE3A6}
+.atf-points{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--mu)}
+.atf-points span{display:inline-flex;align-items:center;gap:7px}
+.atf-points span:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--te)}
+.atf-sec{padding:84px 0;border-bottom:1px solid var(--bd)}
+.atf-sec-alt{background:var(--bg2)}
+.atf-eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--te);margin-bottom:12px}
+.atf-h2{font-size:32px;line-height:1.25;font-weight:750;letter-spacing:-.01em;margin-bottom:14px}
+.atf-sub{font-size:16px;color:var(--mu);max-width:620px;margin-bottom:40px}
+.atf-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.atf-card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:26px;box-shadow:var(--sh);transition:border-color .2s ease,transform .2s ease}
+.atf-card:hover{border-color:color-mix(in srgb,var(--bl) 45%,var(--bd));transform:translateY(-2px)}
+.atf-ico{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--bls);color:var(--bl);margin-bottom:18px}
+.atf-ico svg{width:22px;height:22px}
+.atf-card h3{font-size:17px;font-weight:650;margin-bottom:8px}
+.atf-card p{font-size:14.5px;color:var(--mu)}
+.atf-model-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.atf-model-top h3{margin:0}
+.atf-vendor{font-size:12px;color:var(--fa);border:1px solid var(--bd);padding:2px 8px;border-radius:999px}
+.atf-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.atf-tags span{font-size:12.5px;padding:3px 9px;border-radius:6px;background:var(--bg);border:1px solid var(--bd);color:var(--mu)}
+.atf-more{display:inline-flex;align-items:center;gap:6px;margin-top:28px;font-size:15px;font-weight:600;color:var(--bl)!important}
+.atf-more:hover{gap:10px}
+.atf-tabs input{position:absolute;opacity:0;pointer-events:none}
+.atf-tabbar{display:flex;flex-wrap:wrap;gap:6px;padding:6px;background:var(--sf);border:1px solid var(--bd);border-radius:12px;width:max-content;max-width:100%;margin-bottom:16px}
+.atf-tabbar label{padding:8px 16px;border-radius:8px;font-size:14px;font-weight:550;color:var(--mu);cursor:pointer;transition:background .15s ease,color .15s ease;user-select:none}
+.atf-tabbar label:hover{color:var(--tx)}
+.atf-panel{display:none}
+#atf-t1:checked~.atf-tabbar label[for=atf-t1],#atf-t2:checked~.atf-tabbar label[for=atf-t2],#atf-t3:checked~.atf-tabbar label[for=atf-t3],#atf-t4:checked~.atf-tabbar label[for=atf-t4]{background:var(--bls);color:var(--bl)}
+#atf-t1:checked~.atf-panels .atf-p1,#atf-t2:checked~.atf-panels .atf-p2,#atf-t3:checked~.atf-panels .atf-p3,#atf-t4:checked~.atf-panels .atf-p4{display:block}
+.atf-tabs input:focus-visible~.atf-tabbar{outline:2px solid var(--bl);outline-offset:2px}
+.atf-hint{font-size:13.5px;color:var(--fa);margin-top:16px}
+.atf-hint code{font-size:12.5px;padding:1px 6px;border-radius:4px;background:var(--bls);color:var(--tx)}
+.atf-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:st}
+.atf-step{position:relative;padding:24px 24px 24px 72px;border:1px solid var(--bd);border-radius:14px;background:var(--sf)}
+.atf-step:before{counter-increment:st;content:counter(st);position:absolute;left:24px;top:22px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:var(--te);background:var(--tes);border:1px solid color-mix(in srgb,var(--te) 35%,transparent)}
+.atf-step h3{font-size:16px;font-weight:650;margin-bottom:6px}
+.atf-step p{font-size:14px;color:var(--mu)}
+.atf-step a{color:var(--bl)!important;font-weight:600}
+.atf-faq{max-width:820px}
+.atf-faq details{border-bottom:1px solid var(--bd)}
+.atf-faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-size:16px;font-weight:600;position:relative}
+.atf-faq summary::-webkit-details-marker{display:none}
+.atf-faq summary:after{content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;border-right:2px solid var(--fa);border-bottom:2px solid var(--fa);transform:translateY(-70%) rotate(45deg);transition:transform .2s ease}
+.atf-faq details[open] summary:after{transform:translateY(-30%) rotate(-135deg)}
+.atf-faq details p{padding:0 0 20px;font-size:15px;color:var(--mu)}
+.atf-faq code{font-size:13px;padding:1px 6px;border-radius:4px;background:var(--bls);color:var(--tx)}
+.atf-end{padding:80px 0;text-align:center;background-image:radial-gradient(ellipse 50% 80% at 50% 100%,var(--glow),transparent 70%)}
+.atf-end .atf-h2{margin-bottom:12px}
+.atf-end .atf-sub{margin:0 auto 32px}
+.atf-end .atf-cta{justify-content:center;margin:0}
+@media (max-width:960px){.atf-hero-in{grid-template-columns:1fr;gap:44px}.atf-grid3,.atf-steps{grid-template-columns:1fr}.atf-h1{font-size:40px}}
+@media (max-width:560px){.atf-hero{padding:56px 0 48px}.atf-h1{font-size:32px}.atf-lead{font-size:16px}.atf-h2{font-size:26px}.atf-sec{padding:60px 0}.atf-btn{flex:1;justify-content:center}.atf pre{font-size:12.5px;padding:16px}.atf-url{flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){.atf *{transition:none!important}}
+</style>
+<div class="atf">
+<section class="atf-hero">
+<div class="atf-wrap atf-hero-in">
+<div>
+<div class="atf-badge"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="atb" x1="0" y1="1" x2="0.6" y2="0"><stop offset="0" stop-color="#0A6CFF"/><stop offset="1" stop-color="#2396FF"/></linearGradient><mask id="atg"><rect width="64" height="64" fill="#fff"/><rect x="14" y="33.5" width="50" height="19" rx="9.5" fill="#000"/></mask><mask id="atd"><rect width="64" height="64" fill="#fff"/><circle cx="27" cy="43" r="2.7" fill="#000"/><circle cx="36" cy="43" r="2.7" fill="#000"/><circle cx="45" cy="43" r="2.7" fill="#000"/></mask></defs><path d="M35.5 6h9.5L61 58H50.5z" fill="#1FD1B5" mask="url(#atg)"/><g mask="url(#atd)"><path d="M24 6h10.5L15.5 58H4z" fill="url(#atb)"/><rect x="17" y="36.5" width="44" height="13" rx="6.5" fill="url(#atb)"/></g><circle cx="54" cy="43" r="2.7" fill="#1FD1B5"/></svg><b>ATech Token Factory</b>为 Vibe Coding 而生</div>
+<h1 class="atf-h1">换一行 Base URL<br><span class="atf-grad">Claude · GPT · Gemini</span><br>全系模型随手用</h1>
+<p class="atf-lead">面向个人开发者的低倍率 API 中转。原生兼容 Anthropic 与 OpenAI 接口，Claude Code、Codex、Cursor 不改代码直接接入。</p>
+<div class="atf-cta">
+<a class="atf-btn atf-btn-p" href="https://atech.fit/keys">获取 API Key <span aria-hidden="true">→</span></a>
+<a class="atf-btn atf-btn-s" href="/pricing">查看模型与倍率</a>
+</div>
+<div class="atf-url"><span>Base URL</span><code>https://atech.fit</code><span>点击即全选</span></div>
+</div>
+<div class="atf-term" aria-label="Claude Code 接入示例">
+<div class="atf-term-bar"><i></i><i></i><i></i><span>~/my-project — zsh</span></div>
+<pre><span class="c"># 1. 指向 ATech</span>
+<span class="p">$ </span><span class="k">export</span> <span class="v">ANTHROPIC_BASE_URL</span>=<span class="s">https://atech.fit</span>
+<span class="p">$ </span><span class="k">export</span> <span class="v">ANTHROPIC_AUTH_TOKEN</span>=<span class="s">sk-你的令牌</span>
+<span class="c"># 2. 照常启动</span>
+<span class="p">$ </span>claude
+<span class="o">✻ Welcome to Claude Code!</span>
+<span class="c">  cwd: ~/my-project</span>
+<span class="p">&gt; </span>帮我把这个页面重构成响应式布局</pre>
+</div>
+</div>
+</section>
+<section class="atf-sec">
+<div class="atf-wrap">
+<p class="atf-eyebrow">为什么选 ATech</p>
+<h2 class="atf-h2">把预算花在写代码上，而不是 Token 上</h2>
+<p class="atf-sub">Vibe Coding 一天动辄几百万 Token。我们只做一件事：让同样的模型，用得更便宜、接得更省事。</p>
+<div class="atf-grid3">
+<div class="atf-card"><div class="atf-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><h3>超低倍率</h3><p>按量计费，用多少扣多少，没有月费和最低消费。各模型倍率在模型广场公开可查。</p></div>
+<div class="atf-card"><div class="atf-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></div><h3>原生协议，零改造</h3><p>同时提供 Anthropic Messages 与 OpenAI Chat / Responses 接口。工具原本怎么配，现在还怎么配，只换地址和 Key。</p></div>
+<div class="atf-card"><div class="atf-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="5"/><path d="m11.5 11.5 9-9M17 6l3 3M14.5 8.5l2 2"/></svg></div><h3>一个 Key，全部模型</h3><p>不用分别注册三家平台、绑三张卡。一个令牌调用 Claude、GPT、Gemini，还能给令牌单独设额度和可用模型。</p></div>
+</div>
+</div>
+</section>
+<section class="atf-sec atf-sec-alt">
+<div class="atf-wrap">
+<p class="atf-eyebrow">模型</p>
+<h2 class="atf-h2">三大家族，全系覆盖</h2>
+<p class="atf-sub">旗舰推理、日常编码、轻量快速，按任务挑合适的模型。完整列表与实时倍率以模型广场为准。</p>
+<div class="atf-grid3">
+<div class="atf-card"><div class="atf-model-top"><h3>Claude</h3><span class="atf-vendor">Anthropic</span></div><p>Claude Code 的原生搭档，长上下文与代码能力出色，适合重构、Debug 与多文件改动。</p><div class="atf-tags"><span>Opus</span><span>Sonnet</span><span>Haiku</span></div></div>
+<div class="atf-card"><div class="atf-model-top"><h3>GPT</h3><span class="atf-vendor">OpenAI</span></div><p>通用能力全面，配合 Codex CLI 与各类 OpenAI SDK 生态，接入成本最低。</p><div class="atf-tags"><span>GPT 旗舰</span><span>推理系列</span><span>Codex</span><span>mini</span></div></div>
+<div class="atf-card"><div class="atf-model-top"><h3>Gemini</h3><span class="atf-vendor">Google</span></div><p>超长上下文与多模态，适合整库阅读、文档解析与图片理解。</p><div class="atf-tags"><span>Pro</span><span>Flash</span><span>Flash-Lite</span></div></div>
+</div>
+<a class="atf-more" href="/pricing">进入模型广场，查看全部模型与倍率 <span aria-hidden="true">→</span></a>
+</div>
+</section>
+<section class="atf-sec">
+<div class="atf-wrap">
+<p class="atf-eyebrow">快速开始</p>
+<h2 class="atf-h2">挑你在用的工具，三十秒接入</h2>
+<p class="atf-sub">把 <code class="mono">sk-你的令牌</code> 换成控制台生成的令牌即可。代码块支持直接选中复制。</p>
+<div class="atf-tabs">
+<input type="radio" name="atf-tab" id="atf-t1" checked><input type="radio" name="atf-tab" id="atf-t2"><input type="radio" name="atf-tab" id="atf-t3"><input type="radio" name="atf-tab" id="atf-t4">
+<div class="atf-tabbar"><label for="atf-t1">Claude Code</label><label for="atf-t2">Codex CLI</label><label for="atf-t3">Python SDK</label><label for="atf-t4">curl</label></div>
+<div class="atf-panels">
+<div class="atf-panel atf-p1"><div class="atf-term"><div class="atf-term-bar"><i></i><i></i><i></i><span>~/.zshrc 或 ~/.bashrc</span></div><pre><span class="k">export</span> <span class="v">ANTHROPIC_BASE_URL</span>=<span class="s">"https://atech.fit"</span>
+<span class="k">export</span> <span class="v">ANTHROPIC_AUTH_TOKEN</span>=<span class="s">"sk-你的令牌"</span></pre></div><p class="atf-hint">保存后执行 <code>source ~/.zshrc</code>，再运行 <code>claude</code>。Windows 用户可在 <code>~/.claude/settings.json</code> 的 <code>env</code> 字段中写入同样两项。</p></div>
+<div class="atf-panel atf-p2"><div class="atf-term"><div class="atf-term-bar"><i></i><i></i><i></i><span>~/.codex/config.toml</span></div><pre><span class="v">model_provider</span> = <span class="s">"atech"</span>
+<span class="v">model</span> = <span class="s">"gpt-5-codex"</span>   <span class="c"># 以模型广场中的名称为准</span>
+<span class="k">[model_providers.atech]</span>
+<span class="v">name</span> = <span class="s">"ATech"</span>
+<span class="v">base_url</span> = <span class="s">"https://atech.fit/v1"</span>
+<span class="v">env_key</span> = <span class="s">"ATECH_API_KEY"</span>
+<span class="v">wire_api</span> = <span class="s">"responses"</span></pre></div><p class="atf-hint">再在终端执行 <code>export ATECH_API_KEY="sk-你的令牌"</code>，运行 <code>codex</code> 即可。</p></div>
+<div class="atf-panel atf-p3"><div class="atf-term"><div class="atf-term-bar"><i></i><i></i><i></i><span>main.py</span></div><pre><span class="k">from</span> openai <span class="k">import</span> OpenAI
+client = OpenAI(
+    base_url=<span class="s">"https://atech.fit/v1"</span>,
+    api_key=<span class="s">"sk-你的令牌"</span>,
+)
+resp = client.chat.completions.create(
+    model=<span class="s">"claude-sonnet-4-5"</span>,  <span class="c"># 也可填 GPT / Gemini 模型名</span>
+    messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"Hello"</span>}],
+)
+<span class="k">print</span>(resp.choices[0].message.content)</pre></div><p class="atf-hint">任何兼容 OpenAI 的 SDK、Cursor、Cline、Cherry Studio 等客户端，都把接口地址填为 <code>https://atech.fit/v1</code>。</p></div>
+<div class="atf-panel atf-p4"><div class="atf-term"><div class="atf-term-bar"><i></i><i></i><i></i><span>terminal</span></div><pre>curl https://atech.fit/v1/chat/completions \
+  -H <span class="s">"Authorization: Bearer sk-你的令牌"</span> \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{"model":"gemini-2.5-pro","messages":[{"role":"user","content":"Hello"}]}'</span></pre></div><p class="atf-hint">返回 200 并带有 <code>choices</code> 字段即表示接入成功。</p></div>
+</div>
+</div>
+</div>
+</section>
+<section class="atf-sec atf-sec-alt">
+<div class="atf-wrap">
+<p class="atf-eyebrow">三步上手</p>
+<h2 class="atf-h2">从注册到第一次调用</h2>
+<p class="atf-sub">不需要海外信用卡，也不需要等待审核。</p>
+<div class="atf-steps">
+<div class="atf-step"><h3>注册账号</h3><p>邮箱注册登录，进入控制台。<a href="/register">去注册 →</a></p></div>
+<div class="atf-step"><h3>充值并创建令牌</h3><p>按需充值，在「令牌」页面生成以 <code class="mono">sk-</code> 开头的 Key。<a href="https://atech.fit/keys">去创建 →</a></p></div>
+<div class="atf-step"><h3>替换 Base URL</h3><p>在你的工具里填入 <code class="mono">https://atech.fit</code> 和令牌，开始编码。</p></div>
+</div>
+</div>
+</section>
+<section class="atf-sec">
+<div class="atf-wrap">
+<p class="atf-eyebrow">常见问题</p>
+<h2 class="atf-h2">你可能想问</h2>
+<div class="atf-faq">
+<details open><summary>Base URL 末尾要不要带 /v1？</summary><p>看工具走的协议：Claude Code 等 Anthropic 原生工具填 <code>https://atech.fit</code>；OpenAI SDK、Codex、Cursor 等 OpenAI 兼容工具填 <code>https://atech.fit/v1</code>。</p></details>
+<details><summary>怎么计费？倍率是什么意思？</summary><p>按实际消耗的 Token 计费，从账户余额中扣除。倍率决定每个模型的单价，倍率越低越便宜。每个模型的倍率在「模型广场」公开显示，调用明细可在「使用日志」中逐条查看。</p></details>
+<details><summary>一个令牌可以同时给多个工具用吗？</summary><p>可以。一个令牌能调用所有已开放的模型，也可以为不同工具分别创建令牌，并单独设置额度上限和可用模型，方便控制开销。</p></details>
+<details><summary>调用报 401 或 403 怎么办？</summary><p>先确认令牌复制完整、没有多余空格，且账户余额充足；再检查 Base URL 是否按上面的规则带或不带 <code>/v1</code>。仍有问题可在「使用日志」中查看具体报错。</p></details>
+</div>
+</div>
+</section>
+<section class="atf-end">
+<div class="atf-wrap">
+<h2 class="atf-h2">今天就把 Base URL 换成 ATech</h2>
+<p class="atf-sub">注册即可创建令牌，几分钟内完成第一次调用。</p>
+<div class="atf-cta"><a class="atf-btn atf-btn-p" href="https://atech.fit/keys">获取 API Key <span aria-hidden="true">→</span></a><a class="atf-btn atf-btn-s" href="/pricing">查看模型与倍率</a></div>
+</div>
+</section>
+</div>

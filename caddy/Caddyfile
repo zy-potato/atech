@@ -1,0 +1,19 @@
+# ATech 站点入口：HTTPS 证书 + 反向代理 + 品牌静态资源
+# 修改后热加载（不中断服务）：
+#   docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile
+
+atech.fit {
+	# 品牌资源（Logo 等），文件来自仓库 site/brand/，git pull 后立即生效
+	# 注意：不能用 /assets/，那是 NewAPI 前端自己的 JS/CSS 路径
+	handle_path /brand/* {
+		root * /srv/brand
+		encode zstd gzip
+		header Cache-Control "public, max-age=604800"
+		file_server
+	}
+
+	# 其余全部交给 NewAPI（不加 encode，避免影响流式输出）
+	handle {
+		reverse_proxy new-api:3000
+	}
+}
