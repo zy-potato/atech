@@ -1,0 +1,8 @@
+data/
+backups/
+logs/
+caddy_data/
+caddy_config/
+*.db*
+*.key
+.env

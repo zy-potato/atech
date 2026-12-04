@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  new-api:
+    image: calciumion/new-api:latest
+    container_name: new-api
+    restart: always
+    command: --port 3000 --log-dir /app/logs
+    volumes:
+      - ./data:/data
+      - ./logs:/app/logs
+    environment:
+      - SQLITE_BUSY_TIMEOUT=3000
+      - TZ=Asia/Shanghai
+  # 新增的 Web2API 转换网关
+  aurora:
+    image: ghcr.io/aurora-develop/aurora:latest
+    container_name: aurora
+    restart: always
+    ports:
+      - "8080:8080"
+
+  caddy:
+    image: caddy:alpine
+    container_name: caddy
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./caddy_data:/data
+      - ./caddy_config:/config
+    # 这里的 https://atech.fit 必须与你解析的域名完全一致
+    command: caddy reverse-proxy --from https://atech.fit --to http://new-api:3000
+    depends_on:
+      - new-api
