@@ -12,6 +12,20 @@ atech.fit {
 		file_server
 	}
 
+	# 网站图标：NewAPI 的 HTML 写死了 /favicon.ico（镜像自带的默认图标），
+	# Safari 地址栏和收藏夹只认这个和 apple-touch-icon，不认后台 Logo 设置，所以在这里换成自己的
+	handle /favicon.ico {
+		root * /srv/brand
+		header Cache-Control "public, max-age=86400"
+		file_server
+	}
+	handle /apple-touch-icon*.png {
+		root * /srv/brand
+		rewrite * /apple-touch-icon.png
+		header Cache-Control "public, max-age=86400"
+		file_server
+	}
+
 	# 其余全部交给 NewAPI（不加 encode，避免影响流式输出）
 	handle {
 		reverse_proxy new-api:3000

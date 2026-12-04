@@ -69,13 +69,16 @@ ENV = load_env()
 BASE = ENV["ATECH_BASE_URL"]
 
 
+_AUTH_PREFIX = ["Bearer "]  # 被拒时回退为不带前缀，成功后记住
+
+
 def api(method, path, body=None, auth=True):
     headers = {"User-Agent": UA, "Accept": "application/json"}
     if auth:
         token = ENV.get("ATECH_ADMIN_TOKEN")
         if not token:
             die("缺少 ATECH_ADMIN_TOKEN：复制 .env.example 为 .env 并填写（后台 → 个人设置 → 系统访问令牌）")
-        headers["Authorization"] = f"Bearer {token}"
+        headers["Authorization"] = f"{_AUTH_PREFIX[0]}{token}"
         headers["New-Api-User"] = ENV["ATECH_ADMIN_USER_ID"]
     data = None
     if body is not None:
@@ -87,7 +90,14 @@ def api(method, path, body=None, auth=True):
             raw = r.read().decode("utf-8")
     except urllib.error.HTTPError as e:
         raw = e.read().decode("utf-8", "replace")
-        die(f"{method} {path} → HTTP {e.code}：{raw[:300]}")
+        if e.code == 401 and auth and _AUTH_PREFIX[0]:
+            _AUTH_PREFIX[0] = ""
+            return api(method, path, body, auth)
+        hint = ""
+        if e.code == 401:
+            hint = ("\n  令牌无效。请确认：①填的是「个人设置 → 系统访问令牌」生成的长串，不是登录密码，也不是 sk- 开头的 API Key；"
+                    "②重新生成后旧令牌会作废，要用最新的；③ATECH_ADMIN_USER_ID 是这个令牌所属账号的 ID")
+        die(f"{method} {path} → HTTP {e.code}：{raw[:300]}{hint}")
     except urllib.error.URLError as e:
         die(f"{method} {path} 连接失败：{e.reason}")
     try:
@@ -309,7 +319,7 @@ poll();
 
 
 def cmd_preview(args):
-    port = int(args[0]) if args else 8765
+    port = next((int(a) for a in args if a.isdigit()), 8765)
     page = FILE_OPTIONS["HomePageContent"]
 
     class H(http.server.SimpleHTTPRequestHandler):
@@ -350,7 +360,10 @@ def cmd_preview(args):
 COMMANDS = {"check": cmd_check, "diff": cmd_diff, "push": cmd_push, "restore": cmd_restore, "preview": cmd_preview}
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2 or sys.argv[1] not in COMMANDS:
+    argv = sys.argv[1:]
+    if "#" in argv:  # zsh 默认不把行内 # 当注释，粘贴带注释的命令时丢掉 # 之后的内容
+        argv = argv[: argv.index("#")]
+    if not argv or argv[0] not in COMMANDS:
         print(__doc__)
-        sys.exit(0 if len(sys.argv) < 2 else 1)
-    COMMANDS[sys.argv[1]](sys.argv[2:])
+        sys.exit(0 if not argv else 1)
+    COMMANDS[argv[0]](argv[1:])

@@ -29,6 +29,7 @@ ATech 是基于开源项目 NewAPI（QuantumNous/new-api）搭建的 API 中转�
   - `logo-mark.svg`：图标矢量源文件（按 512 PNG 精确重绘，蓝色渐变 #0A6CFF→#2396FF；三个白点是镂空的，深色背景下显示为背景色）
   - `logo-mark-256.png`：后台 Logo 设置用的图（导航栏和网站图标）
   - `logo-mark-512.png`：原始图标
+  - `favicon.ico`（16/32/48）、`apple-touch-icon.png`（180，白底）：由 Caddy 直接接管 `/favicon.ico` 和 `/apple-touch-icon*.png`。NewAPI 的 HTML 写死了 `/favicon.ico`，Safari 地址栏和收藏夹不认后台 Logo 设置，所以换 Logo 时这两个也要重新生成
   - `logo-full-light.png` / `logo-full-dark.png`：横版 Logo（浅色/深色背景用），已裁掉原图右侧多余的空白
   - `logo-full-on-light.png` / `logo-full-on-dark.png`：横版原图（右侧有约 1/3 空白），保留备查
 - 横版 Logo 的文字没有矢量源（原图字体未知），要更高清需要重新出图
