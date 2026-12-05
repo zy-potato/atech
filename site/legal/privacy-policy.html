@@ -1,0 +1,69 @@
+<style>
+.atf-legal{--tx:#0B1220;--mu:#4B5565;--fa:#6B7585;--bd:#E2E8F0;--bl:#0A6CFF;--te:#0FA88F;--bls:rgba(10,108,255,.08);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--tx);line-height:1.85;max-width:820px;margin:0 auto;padding:48px 24px 72px;text-align:left;-webkit-font-smoothing:antialiased}
+body[theme-mode="dark"] .atf-legal,html.dark .atf-legal,.dark .atf-legal{--tx:#EDF1F7;--mu:#A3AEC0;--fa:#7C879A;--bd:#222B3A;--bl:#3D95FF;--te:#2DD4B5;--bls:rgba(61,149,255,.1)}
+.atf-legal :where(h1,h2,p,ul,ol){margin:0}
+.atf-legal h1{font-size:32px;font-weight:800;line-height:1.3;margin-bottom:8px}
+.atf-legal .atf-meta{font-size:13.5px;color:var(--fa);padding-bottom:24px;margin-bottom:28px;border-bottom:1px solid var(--bd)}
+.atf-legal h2{font-size:19px;font-weight:700;margin:36px 0 12px;padding-left:12px;border-left:3px solid var(--te)}
+.atf-legal p,.atf-legal li{font-size:15px;color:var(--mu)}
+.atf-legal p{margin-bottom:12px}
+.atf-legal ul,.atf-legal ol{padding-left:22px;margin-bottom:12px}
+.atf-legal li{margin-bottom:6px}
+.atf-legal b{color:var(--tx);font-weight:650}
+.atf-legal a{color:var(--bl);text-decoration:none}
+.atf-legal .atf-box{padding:16px 18px;border-radius:10px;background:var(--bls);margin-bottom:12px}
+.atf-legal .atf-todo{background:#FFF3BF;color:#7A5A00;padding:0 4px;border-radius:3px}
+</style>
+<div class="atf-legal">
+<h1>ATech Token Factory 隐私政策</h1>
+<p class="atf-meta">生效日期：<span class="atf-todo">【待填写：生效日期】</span>　｜　最近更新：<span class="atf-todo">【待填写：更新日期】</span></p>
+<div class="atf-box"><p style="margin:0">ATech Token Factory（以下简称「ATech」或「我们」）重视你的隐私。本政策说明我们在你使用 ATech 网站和 API 网关服务时，会收集哪些信息、如何使用、与谁共享，以及你享有的权利。</p></div>
+<h2>一、我们收集的信息</h2>
+<ul>
+<li><b>账号信息：</b>注册时提供的用户名、邮箱地址和密码。密码经过加密哈希后存储，我们无法查看明文。</li>
+<li><b>第三方登录信息：</b>如果你使用第三方账号登录，我们会获取该平台授权给我们的基本信息，如账号 ID 和昵称。</li>
+<li><b>调用记录：</b>每次 API 调用的时间、模型名称、输入与输出 Token 数量、扣费金额、使用的令牌名称、耗时和结果状态，用于计费和在「使用日志」中展示。<span class="atf-todo">【请核实：后台是否记录调用 IP，如记录请在此写明】</span></li>
+<li><b>充值记录：</b>充值金额、订单号、支付方式和支付状态。<b>付款由第三方支付服务处理，我们不接触、也不保存你的完整银行卡信息。</b></li>
+<li><b>技术信息：</b>为保持登录状态和保存界面偏好（如语言、深色模式），我们会使用 Cookie 和浏览器本地存储。</li>
+</ul>
+<h2>二、你通过 API 发送的内容</h2>
+<ol>
+<li><b>ATech 网关默认不保存你发送的提示词和模型返回的内容。</b><span class="atf-todo">【请核实：后台未开启任何记录请求或响应内容的功能；如有开启，请改写本条】</span></li>
+<li>为了生成回复，你的请求内容会经 ATech Core 转发给对应的后端模型服务处理。这些服务商会按各自的隐私政策和数据政策处理收到的内容。<b>请不要通过本服务发送你不希望第三方处理的敏感信息。</b></li>
+</ol>
+<h2>三、我们如何使用信息</h2>
+<ul>
+<li>提供和维护服务：账号登录、令牌校验、请求路由；</li>
+<li>计费与对账：扣减余额、生成使用日志、处理充值；</li>
+<li>安全与风控：识别滥用、欺诈和攻击，保护你和其他用户的账号安全；</li>
+<li>服务通知：发送与账号、余额、服务变更有关的必要通知。</li>
+</ul>
+<p>我们不会出售你的个人信息，也不会将其用于与上述目的无关的广告推送。</p>
+<h2>四、信息共享</h2>
+<p>我们只在以下情况下共享必要的信息：</p>
+<ul>
+<li><b>后端模型服务：</b>为完成你的调用，转发请求内容；</li>
+<li><b>支付服务：</b>为完成充值，传递订单金额等必要信息；</li>
+<li><b>法律要求：</b>依据适用法律、法院命令或政府机关的合法要求；</li>
+<li><b>保护权益：</b>为保护 ATech、用户或公众的人身财产安全所必需时。</li>
+</ul>
+<h2>五、存储地点与保存期限</h2>
+<ol>
+<li>我们的服务器位于<b>美国洛杉矶</b>，你的信息会在美国存储和处理。</li>
+<li>账号信息在账号存续期间保存；调用记录和充值记录保存 <span class="atf-todo">【待填写：保存期限】</span>，用于对账和处理争议；账号注销后，我们会在 <span class="atf-todo">【待填写：期限】</span> 内删除或匿名化你的个人信息，法律另有要求的除外。</li>
+</ol>
+<h2>六、信息安全</h2>
+<p>网站全程使用 HTTPS 加密传输，密码以加密哈希形式存储，管理后台访问受到限制。但任何安全措施都无法做到万无一失。请妥善保管密码和 API 令牌，发现泄露请立即在控制台删除或重置。</p>
+<h2>七、你的权利</h2>
+<ul>
+<li>在控制台查看和修改账号信息、查询使用日志和充值记录；</li>
+<li>随时创建、禁用或删除 API 令牌；</li>
+<li>申请导出或删除你的个人信息，或注销账号：请通过下方联系方式提出，我们会在 <span class="atf-todo">【待填写：处理时限，如 15 个工作日】</span> 内回复。</li>
+</ul>
+<h2>八、未成年人</h2>
+<p>本服务面向成年开发者。我们不会主动收集未成年人的个人信息；如发现误收集，将及时删除。</p>
+<h2>九、政策更新</h2>
+<p>我们可能更新本政策，更新后的版本会在本页面公布并更新日期；重大变更会通过站内公告等方式提示。</p>
+<h2>十、联系我们</h2>
+<p>如对本政策或你的个人信息有任何疑问，请联系：<span class="atf-todo">【待填写：联系邮箱】</span>。</p>
+</div>

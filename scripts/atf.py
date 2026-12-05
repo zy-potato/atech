@@ -3,9 +3,9 @@
 
 用法（在仓库根目录运行）：
   python3 scripts/atf.py check             检查管理员令牌，显示线上版本和各设置项
-  python3 scripts/atf.py preview           本地实时预览 site/home.html（保存即刷新，可切换深浅色）
+  python3 scripts/atf.py preview [页面]    本地实时预览（页面：home / about / agreement / privacy，默认 home）
   python3 scripts/atf.py diff              对比本地文件和线上设置
-  python3 scripts/atf.py push [--yes]      推送有变化的设置项（推送前自动快照线上内容）
+  python3 scripts/atf.py push [设置项] [--yes]  推送有变化的设置项（可只推指定项，如 push About；推送前自动快照）
   python3 scripts/atf.py restore <快照目录> 用快照恢复线上设置
 
 配置：仓库根目录的 .env（参考 .env.example）。
@@ -34,6 +34,16 @@ FILE_OPTIONS = {
     "About": SITE / "about.html",
     "Footer": SITE / "footer.html",
     "Notice": SITE / "notice.md",
+    # 用户协议、隐私政策：后台一旦非空，注册页就会要求勾选同意
+    "legal.user_agreement": SITE / "legal" / "user-agreement.html",
+    "legal.privacy_policy": SITE / "legal" / "privacy-policy.html",
+}
+# preview 命令可预览的页面
+PREVIEW_PAGES = {
+    "home": SITE / "home.html",
+    "about": SITE / "about.html",
+    "agreement": SITE / "legal" / "user-agreement.html",
+    "privacy": SITE / "legal" / "privacy-policy.html",
 }
 # site/site.json 里可写的设置项（如 Logo、SystemName）。
 # Logo 写相对路径（如 "brand/logo-mark-256.png"）时，会变成 https://域名/brand/...?v=<文件哈希>
@@ -132,6 +142,9 @@ def lint_html(name, text):
         errs.append(f"{name} 里有 <script>（不会执行，删掉）")
     if text.lstrip().startswith("https://"):
         errs.append(f"{name} 以 https:// 开头，NewAPI 会把它当作 iframe 地址")
+    todos = re.findall(r"【(?:待填写|请核实)[^】]*】", text)
+    if todos:
+        errs.append(f"{name} 还有 {len(todos)} 处占位内容没填：" + "；".join(dict.fromkeys(todos)))
     return errs
 
 
@@ -222,9 +235,9 @@ def cmd_check(_args):
     for k in keys:
         if k in live:
             v = live[k] or ""
-            print(f"  {k:<16} {len(v):>6} 字符  {v[:60].replace(chr(10), ' ')}")
+            print(f"  {k:<22} {len(v):>6} 字符  {v[:60].replace(chr(10), ' ')}")
         else:
-            print(f"  {k:<16} ⚠ 线上没有这个设置项（这个版本的字段名可能变了）")
+            print(f"  {k:<22} ⚠ 线上没有这个设置项（这个版本的字段名可能变了）")
 
 
 def cmd_diff(_args):
@@ -247,12 +260,21 @@ def cmd_diff(_args):
 
 
 def cmd_push(args):
+    """push [设置项...] [--yes]：不写设置项就推送全部有变化的项。有问题的项会被拦下，其余照常推送。"""
+    only = [a for a in args if not a.startswith("-")]
     local, live, errs, changed = cmd_diff(args)
-    if errs:
-        die("先修复上面的问题再推送")
-    if not changed:
+    if only:
+        unknown = [k for k in only if k not in local]
+        if unknown:
+            die(f"本地没有这些设置项：{', '.join(unknown)}（可选：{', '.join(local)}）")
+        local = {k: v for k, v in local.items() if k in only}
+    blocked = {k for k, (_, src) in local.items() for e in errs if e.startswith(src)}
+    if blocked:
+        print(f"\n⚠ 这些项有问题，本次不推送：{', '.join(sorted(blocked))}")
+    todo = {k: v for k, (v, _) in local.items() if (live.get(k) or "") != v and k not in blocked}
+    if not todo:
+        print("没有可推送的变化")
         return
-    todo = {k: v for k, (v, _) in local.items() if (live.get(k) or "") != v}
     missing = [k for k in todo if k not in live]
     if missing:
         die(f"线上没有这些设置项，为安全起见不推送：{', '.join(missing)}")
@@ -319,8 +341,12 @@ poll();
 
 
 def cmd_preview(args):
+    """preview [home|about|agreement|privacy] [端口]"""
     port = next((int(a) for a in args if a.isdigit()), 8765)
-    page = FILE_OPTIONS["HomePageContent"]
+    name = next((a for a in args if a in PREVIEW_PAGES), "home")
+    page = PREVIEW_PAGES[name]
+    if not page.exists():
+        die(f"{page.relative_to(ROOT)} 不存在")
 
     class H(http.server.SimpleHTTPRequestHandler):
         def __init__(self, *a, **kw):
@@ -341,13 +367,13 @@ def cmd_preview(args):
                 return self.send_bytes(PREVIEW_PAGE.encode("utf-8"), "text/html; charset=utf-8")
             if self.path == "/__content":
                 text = page.read_text(encoding="utf-8")
-                body = json.dumps({"html": text, "errors": lint_html("home.html", text)}, ensure_ascii=False)
+                body = json.dumps({"html": text, "errors": lint_html(page.name, text)}, ensure_ascii=False)
                 return self.send_bytes(body.encode("utf-8"), "application/json; charset=utf-8")
             return super().do_GET()  # /brand/... 直接读 site/brand/
 
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", port), H)
     url = f"http://127.0.0.1:{port}/"
-    print(f"预览：{url}  （在 VSCode 里改 site/home.html，保存后自动刷新；Ctrl+C 退出）")
+    print(f"预览：{url}  （在 VSCode 里改 {page.relative_to(ROOT)}，保存后自动刷新；Ctrl+C 退出）")
     print("提示：本地没有 NewAPI 自己的全局样式和顶栏，最终效果以线上为准。")
     if sys.platform == "darwin":
         os.system(f"open {url}")

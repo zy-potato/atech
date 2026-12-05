@@ -38,9 +38,15 @@ ATech 是基于开源项目 NewAPI（QuantumNous/new-api）搭建的 API 中转�
 | 文件 | 后台设置项 |
 |---|---|
 | `site/home.html` | 首页内容 HomePageContent |
-| `site/about.html`（可选） | 关于 About |
+| `site/about.html` | 关于 About（品牌故事：洛杉矶网关；已上线 2026-12-06） |
+| `site/legal/user-agreement.html` | 用户协议 `legal.user_agreement`，页面 `/user-agreement` |
+| `site/legal/privacy-policy.html` | 隐私政策 `legal.privacy_policy`，页面 `/privacy-policy` |
 | `site/footer.html`（可选） | 页脚 Footer |
 | `site/notice.md`（可选） | 公告 Notice |
+
+- 用户协议/隐私政策一旦非空，注册页会要求勾选同意。文件里的 `【待填写…】`/`【请核实…】` 占位没填完时，atf 会拒绝推送这一项（其他项照常推）
+- `push About` 可以只推指定项；`preview about|agreement|privacy` 可预览其他页面
+- 每个页面的 `<style>` 各自独立（SPA 切页时只加载当前页的内容），通用重置写成 `.atf :where(h1,h2,h3,p){margin:0}`，不要写成 `.atf p{margin:0}`，否则会盖掉 `.atf-xxx` 单类上的间距
 | `site/site.json` | Logo（写相对路径，推送时自动加 `?v=<文件哈希>` 防缓存）、SystemName 等 |
 
 ```
