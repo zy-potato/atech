@@ -29,6 +29,7 @@ services:
       # 挂目录而不是单个文件：git pull 会替换文件，单文件挂载会一直读到旧版本
       - ./caddy:/etc/caddy:ro
       - ./site/brand:/srv/brand:ro
+      - ./site/patches:/srv/patches:ro
       - ./caddy_data:/data
       - ./caddy_config:/config
     # 配置见 caddy/Caddyfile（镜像默认命令就是读取 /etc/caddy/Caddyfile）

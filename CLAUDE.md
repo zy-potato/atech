@@ -59,6 +59,13 @@ python3 scripts/atf.py restore snapshots/<目录>   # 回滚
 - 管理员令牌放在仓库根目录 `.env`（模板 `.env.example`）。这个令牌有 root 权限，只放在 Mac 上
 - 改了 Logo 文件：先让服务器 `git pull`（Caddy 立即能读到新文件），再 `atf push`；push 前会检查 Logo 地址能不能访问
 
+## 前端显示补丁（site/patches/、scripts/patch_wallet.py）
+- 钱包/充值页原本把美元面额乘以 Price（6.897）显示成人民币。补丁改为：预设卡片和「待支付金额」显示美元（$1、到账 100 ATech🪙），确认弹窗的「实付」保留易支付实际收款的人民币（¥6.9）
+- **只改显示**：下单仍调用 `/api/user/pay` 传美元面额，后端按后台 Price 算收款金额；脚本会校验下单代码没被改动
+- 机制：脚本从线上下载钱包页 JS（`/static/js/async/<id>.<hash>.js`），精确替换几处显示代码后写入 `site/patches/` 同路径；Caddy 对 `/static/*` 优先返回 `site/patches/` 里存在的文件。不改 Go 代码、不重建镜像
+- **每次升级 NewAPI 后**：重跑 `python3 scripts/patch_wallet.py` → commit/push → 服务器 git pull（无需重启）。不重跑也不会坏，只是钱包页回到原来的人民币显示。脚本替换失败会直接报错、不生成文件，需要按新版本代码调整替换规则
+- NewAPI 前端是 AGPL-3.0：修改后的前端提供给用户使用，应能向用户提供修改源码（即这个脚本）
+
 ## 首页（site/home.html）
 - NewAPI 会先用 marked 做 Markdown 解析，再用 innerHTML 插入，所以内容里不能有空行，不能用 `<script>`（atf 会自动检查）
 - 所有样式类名以 `.atf` 开头；夜间模式靠 `body[theme-mode="dark"]` 和 `html.dark` 两个选择器切换，尚未在线上实测
@@ -72,3 +79,4 @@ python3 scripts/atf.py restore snapshots/<目录>   # 回滚
 - 服务器上没有安装 sqlite3，也没有任何备份和 cron
 - 三个镜像都用 `:latest`；new-api 当前镜像 ID `sha256:3015ce453f9a…f015`（2026-12-04）
 - 没有设置 `SESSION_SECRET`，每次重启 new-api 所有用户都会被登出
+- 钱包页金额输入用 `parseInt`、下单用 `Math.floor`，只能充整数美元；后台 MinTopUp=0.5，但页面上 0.5 美元实际充不进去（2026-12-06 发现，首页写着「0.5 美元起充」）

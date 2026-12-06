@@ -3,6 +3,21 @@
 #   docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile
 
 atech.fit {
+	# 前端补丁：site/patches/ 里有同路径文件时优先返回（由 scripts/patch_wallet.py 生成）。
+	# 升级 NewAPI 后文件名会变，旧补丁自动不再匹配，页面回到原样；重跑脚本即可
+	@patched {
+		path /static/*
+		file {
+			root /srv/patches
+		}
+	}
+	handle @patched {
+		root * /srv/patches
+		encode zstd gzip
+		header Cache-Control "no-cache"
+		file_server
+	}
+
 	# 品牌资源（Logo 等），文件来自仓库 site/brand/，git pull 后立即生效
 	# 注意：不能用 /assets/，那是 NewAPI 前端自己的 JS/CSS 路径
 	handle_path /brand/* {
